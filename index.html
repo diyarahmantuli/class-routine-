@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>English Department | 52 Batch Class Routine</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eef7f2, #f8fbff);
+            color: #1f2937;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #064e3b, #047857);
+            color: white;
+            padding: 40px 25px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            margin-bottom: 25px;
+        }
+
+        .header .logo {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 800;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .header h1 {
+            font-size: clamp(24px, 5vw, 38px);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .header h2 {
+            font-size: 20px;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        .header p {
+            margin-top: 12px;
+            font-size: 15px;
+            opacity: 0.85;
+        }
+
+        /* Batch Badge */
+        .batch {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 9px 22px;
+            background: #fbbf24;
+            color: #064e3b;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        /* Routine Card */
+        .routine-card {
+            background: white;
+            padding: 25px;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+            overflow-x: auto;
+        }
+
+        .routine-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .routine-title h3 {
+            color: #064e3b;
+            font-size: 24px;
+        }
+
+        .routine-title p {
+            color: #6b7280;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 850px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        thead th {
+            background: #064e3b;
+            color: white;
+            padding: 16px 12px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        thead th:first-child {
+            border-top-left-radius: 12px;
+        }
+
+        thead th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+        tbody td {
+            padding: 14px 10px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f0fdf4;
+        }
+
+        .day {
+            font-weight: 800;
+            color: #064e3b;
+            background: #ecfdf5;
+        }
+
+        /* Class Box */
+        .class {
+            padding: 10px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            line-height: 1.4;
+            transition: 0.2s ease;
+        }
+
+        .class:hover {
+            transform: translateY(-2px);
+        }
+
+        .lit {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .language {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .criticism {
+            background: #fce7f3;
+            color: #9d174d;
+        }
+
+        .culture {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .skill {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .free {
+            background: #f3f4f6;
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        .room {
+            display: block;
+            font-size: 11px;
+            margin-top: 4px;
+            opacity: 0.75;
+            font-weight: 500;
+        }
+
+        /* Info Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 7px 20px rgba(0,0,0,0.06);
+        }
+
+        .info-box .icon {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .info-box h4 {
+            color: #064e3b;
+            margin-bottom: 5px;
+        }
+
+        .info-box p {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* Legend */
+        .legend {
+            margin-top: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .legend-item {
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #064e3b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .header {
+                padding: 30px 15px;
+            }
+
+            .routine-card {
+                padding: 15px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h2 {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo">
+            JU
+        </div>
+
+        <h1>Jahangirnagar University</h1>
+
+        <h2>Department of English</h2>
+
+        <p>Faculty of Arts & Humanities</p>
+
+        <div class="batch">
+            🎓 52nd Batch — Class Routine
+        </div>
+
+    </header>
+
+
+    <!-- Routine -->
+    <section class="routine-card">
+
+        <div class="routine-title">
+            <h3>Weekly Class Routine</h3>
+            <p>Honours in English — 52nd Batch</p>
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>8:30 – 9:30</th>
+                    <th>9:30 – 10:30</th>
+                    <th>10:30 – 11:30</th>
+                    <th>11:30 – 12:30</th>
+                    <th>12:30 – 1:30</th>
+                    <th>2:00 – 3:00</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <!-- Sunday -->
+                <tr>
+                    <td class="day">Sunday</td>
+
+                    <td>
+                        <div class="class lit">
+                            Introduction to Poetry
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class language">
+                            English Language
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class criticism">
+                            Literary Criticism
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class free">
+                            Free
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class culture">
+                            Cultural Studies
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class skill">
+                            Academic Writing
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+                </tr>
+
+
+                <!-- Monday -->
+                <tr>
+                    <td class="day">Monday</td>
+
+                    <td>
+                        <div class="class language">
+                            Linguistics
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class lit">
+                            English Poetry
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class culture">
+                            History of English
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class skill">
+                            Presentation Skills
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class free">
+                            Break
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class criticism">
+                            Critical Reading
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+                </tr>
+
+
+                <!-- Tuesday -->
+                <tr>
+                    <td class="day">Tuesday</td>
+
+                    <td>
+                        <div class="class criticism">
+                            Literary Theory
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class lit">
+                            English Drama
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class language">
+                            Phonetics
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class free">
+                            Free
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class culture">
+                            Cultural Theory
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class skill">
+                            Communication Skills
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+                </tr>
+
+
+                <!-- Wednesday -->
+                <tr>
+                    <td class="day">Wednesday</td>
+
+                    <td>
+                        <div class="class lit">
+                            English Fiction
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class criticism">
+                            Literary Criticism
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class language">
+                            Linguistics
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class culture">
+                            Postcolonial Studies
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class free">
+                            Break
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class skill">
+                            Academic Writing
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+                </tr>
+
+
+                <!-- Thursday -->
+                <tr>
+                    <td class="day">Thursday</td>
+
+                    <td>
+                        <div class="class culture">
+                            Cultural Studies
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class lit">
+                            Introduction to Poetry
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class language">
+                            English Language
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class criticism">
+                            Critical Reading
+                            <span class="room">Room: 201</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class free">
+                            Break
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="class skill">
+                            Tutorial / Presentation
+                            <span class="room">Room: 202</span>
+                        </div>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <!-- Legend -->
+        <div class="legend">
+
+            <span class="legend-item lit">
+                📚 Literature
+            </span>
+
+            <span class="legend-item language">
+                🔤 Language
+            </span>
+
+            <span class="legend-item criticism">
+                📖 Criticism & Theory
+            </span>
+
+            <span class="legend-item culture">
+                🌍 Culture
+            </span>
+
+            <span class="legend-item skill">
+                ✍️ Skills
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- Information -->
+    <div class="info-grid">
+
+        <div class="info-box">
+            <div class="icon">🎓</div>
+            <h4>Batch</h4>
+            <p>52nd Batch</p>
+        </div>
+
+        <div class="info-box">
+            <div class="icon">📚</div>
+            <h4>Department</h4>
+            <p>Department of English</p>
+        </div>
+
+        <div class="info-box">
+            <div class="icon">🏛️</div>
+            <h4>University</h4>
+            <p>Jahangirnagar University</p>
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            Designed for <strong>JU English Department — 52nd Batch</strong>
+        </p>
+
+        <p>
+            Savar, Dhaka, Bangladesh
+        </p>
+    </footer>
+
+</div>
+
+</body>
+</html>
